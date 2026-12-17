@@ -13,13 +13,34 @@ cursor.execute("""
                status TEXT,
                date_applied DATE,
                description TEXT)
-               """)
+               """);
 
-cursor.execute("""
-            INSERT INTO internships
-               (company, position, location, status, date_applied, description)
-               VALUES ("Google", "Software Engineer Intern", "Mountain View, CA", "Applied", "2026-12-16", "MAKING SOME STUFF!!!")
-""")
+def add_internship(company, position, location, status, date_applied, description):
+    connection = sqlite3.connect("internships.db")
+    cursor = connection.cursor()
+    
+    cursor.execute(""" 
+        INSERT INTO internships 
+            (company, position, location, status, date_applied, description)
+            VALUES (?, ?, ?, ?, ?, ?)
+                   """,
+                   (company, position, location, status, date_applied, description))
+
+    connection.commit()
+    connection.close()
+
+
+def get_internship(): 
+    connection = sqlite3.connect("internships.db")
+    cursor = connection.cursor()
+
+    cursor.execute("""SELECT * FROM internships""")
+
+    internships = cursor.fetchall()
+
+    connection.close()
+    
+    return internships
 
 
 connection.commit()
